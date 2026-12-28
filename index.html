@@ -1,0 +1,839 @@
+
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Tahun Baru 2027, Sayang! ✨</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Serif), Plus Jakarta Sans (Sans), Caveat (Handwriting) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon Lucu -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Canvas Confetti untuk Efek Kembang Api / Confetti Lembut -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF6F0',
+                        ivory: '#FFFDF9',
+                        peach: '#F8D7DA',
+                        blush: '#E8B4B8',
+                        sage: '#C8D5B9',
+                        'sage-dark': '#8FA97B',
+                        champagne: '#D4AF37',
+                        'champagne-soft': '#E6D29E',
+                        espresso: '#4A3F35',
+                        taupe: '#7A6B5D'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        hand: ['"Caveat"', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Background Tekstur Kertas Scrapbook */
+        body {
+            background-color: #FAF6F0;
+            background-image: radial-gradient(#E8DFD1 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #4A3F35;
+            overflow-x: hidden;
+        }
+
+        /* Animasi Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Efek Washi Tape (Selotip Estetik) */
+        .washi-tape {
+            position: absolute;
+            width: 90px;
+            height: 26px;
+            background-color: rgba(232, 180, 184, 0.65);
+            backdrop-filter: blur(2px);
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            z-index: 10;
+            border-left: 2px dashed rgba(255,255,255,0.5);
+            border-right: 2px dashed rgba(255,255,255,0.5);
+        }
+        .washi-tape.sage {
+            background-color: rgba(200, 213, 185, 0.75);
+            transform: translateX(-50%) rotate(4deg);
+        }
+        .washi-tape.gold {
+            background-color: rgba(230, 210, 158, 0.75);
+            transform: translateX(-50%) rotate(-2deg);
+        }
+
+        /* Efek Polaroid */
+        .polaroid {
+            background: #FFFDF9;
+            padding: 12px 12px 24px 12px;
+            box-shadow: 0 10px 25px -5px rgba(74, 63, 53, 0.12), 0 4px 10px -2px rgba(74, 63, 53, 0.06);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            cursor: pointer;
+        }
+        .polaroid:hover {
+            transform: scale(1.04) rotate(0deg) !important;
+            box-shadow: 0 20px 35px -5px rgba(74, 63, 53, 0.18);
+            z-index: 20;
+        }
+
+        /* 3D Flip Card untuk Catatan Lucu */
+        .flip-card {
+            perspective: 1000px;
+            height: 220px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner,
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Kertas Surat Bergaris */
+        .lined-paper {
+            background-color: #FFFDF9;
+            background-image: linear-gradient(transparent 95%, #EDE4D7 95%);
+            background-size: 100% 2.1rem;
+            line-height: 2.1rem;
+        }
+
+        /* Animasi Melayang Lembut */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: float 5s ease-in-out 1.5s infinite;
+        }
+
+        /* Animasi Hati Peluk Virtual */
+        @keyframes popUpFade {
+            0% { transform: scale(0.5) translateY(0); opacity: 1; }
+            100% { transform: scale(1.8) translateY(-120px); opacity: 0; }
+        }
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: popUpFade 1.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-blush/40 selection:text-espresso">
+
+    <!-- Dekorasi Latar Belakang Mengambang -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-40">
+        <div class="absolute top-20 left-8 text-blush text-3xl animate-float">✨</div>
+        <div class="absolute top-1/3 right-12 text-sage-dark text-2xl animate-float-delayed">🌿</div>
+        <div class="absolute bottom-1/4 left-12 text-champagne text-2xl animate-float">⭐</div>
+        <div class="absolute bottom-16 right-16 text-blush text-3xl animate-float-delayed">💌</div>
+    </div>
+
+    <!-- ==========================================
+         1. HERO SECTION (PEMBUKA)
+    =========================================== -->
+    <header class="relative min-h-screen flex flex-col items-center justify-center px-6 py-16 text-center z-10">
+        <!-- Badge Tahun -->
+        <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-ivory/90 border border-champagne-soft shadow-sm mb-8 animate-float">
+            <span class="font-serif font-semibold text-taupe">2026</span>
+            <i class="fa-solid fa-arrow-right text-champagne text-xs"></i>
+            <span class="font-serif font-bold text-espresso">2027</span>
+            <span class="ml-1 text-sm">🥂</span>
+        </div>
+
+        <!-- Judul Utama -->
+        <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-espresso leading-tight max-w-4xl mb-6">
+            Selamat Tahun Baru <span class="italic text-champagne">2027</span>, Sayang!
+        </h1>
+
+        <!-- Subjudul Lucu -->
+        <p class="font-hand text-2xl sm:text-3xl md:text-4xl text-taupe max-w-2xl mb-10 leading-relaxed">
+            "Terima kasih sudah bertahan dari sifat receh, overthinking, dan kelakuan random-ku selama setahun penuh! 🥰"
+        </p>
+
+        <!-- Tombol Interaktif Confetti -->
+        <div class="flex flex-col sm:flex-row items-center gap-4">
+            <button onclick="celebrateAndScroll()" class="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-espresso text-ivory font-medium shadow-lg hover:bg-taupe hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 cursor-pointer">
+                <span>Rayakan Sekarang!</span>
+                <span class="text-xl group-hover:rotate-12 transition-transform">🎉</span>
+            </button>
+            <button onclick="launchConfetti()" class="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-ivory border border-blush text-espresso font-medium shadow-sm hover:bg-peach/40 transition-all duration-300 cursor-pointer">
+                <span>Lempar Confetti Lagi</span>
+                <span>✨</span>
+            </button>
+        </div>
+
+        <!-- Indikator Scroll -->
+        <div class="mt-16 flex flex-col items-center gap-2 text-taupe/70 animate-bounce">
+            <span class="text-xs tracking-widest uppercase">Scroll pelan-pelan ya</span>
+            <i class="fa-solid fa-chevron-down text-sm"></i>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         2. KILAS BALIK 2026: KENANGAN TERINDAH
+    =========================================== -->
+    <section id="kilas-balik" class="relative py-20 px-6 max-w-5xl mx-auto z-10">
+        <div class="text-center mb-14 reveal">
+            <span class="font-hand text-2xl text-sage-dark font-semibold">Bab 01</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso mt-1 mb-4">
+                Kilas Balik 2026: Kenangan Terindah Kita
+            </h2>
+            <div class="w-24 h-1 bg-champagne-soft mx-auto rounded-full"></div>
+        </div>
+
+        <!-- Paragraf Reflektif Hangat -->
+        <div class="bg-ivory/90 rounded-3xl p-8 sm:p-10 shadow-md border border-champagne-soft/40 mb-14 relative reveal">
+            <div class="washi-tape gold"></div>
+            <p class="text-base sm:text-lg leading-relaxed text-espresso/90 mb-4">
+                Kalau disuruh merangkum tahun 2026 dalam satu kata, jawabanku pasti: <strong>"Bersyukur."</strong> Bersyukur karena di antara banyaknya hal tak terduga tahun ini, semesta tetap berbaik hati mempertemukan dan menyatukan kita setiap hari.
+            </p>
+            <p class="text-base sm:text-lg leading-relaxed text-espresso/90 mb-4">
+                Ternyata kenangan terindah itu nggak melulu soal liburan mewah ke luar negeri atau kado mahal. Justru momen-momen sederhana bareng kamulah yang paling sering bikin aku senyum-senyum sendiri—mulai dari bingung milih mau makan apa sampai akhirnya ujung-ujungnya beli menu yang sama, ngobrol ngalor-ngidul sampai tengah malam, sampai ketawa receh karena hal yang sebenernya nggak lucu-lucu amat.
+            </p>
+            <p class="font-hand text-2xl sm:text-3xl text-blush text-right mt-4">
+                — Kamu selalu bikin hal biasa jadi luar biasa ✨
+            </p>
+        </div>
+
+        <!-- 4 Kartu Highlight Timeline -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Highlight 1 -->
+            <div class="reveal bg-ivory rounded-2xl p-6 shadow-sm border border-peach/60 hover:shadow-md transition-all flex gap-4 items-start">
+                <div class="w-12 h-12 rounded-2xl bg-peach/50 flex items-center justify-center text-2xl shrink-0">
+                    🍜
+                </div>
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-taupe">Momen Favorit #1</span>
+                    <h3 class="font-serif text-xl font-bold text-espresso mt-1 mb-2">Debat "Terserah Mau Makan Apa"</h3>
+                    <p class="text-sm text-espresso/80 leading-relaxed">
+                        Sudah jadi ritual wajib di 2026. Bilangnya terserah, pas dikasih 5 rekomendasi ditolak semua. Tapi anehnya, pas makanan udah sampai, kita tetap makan paling lahap!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Highlight 2 -->
+            <div class="reveal bg-ivory rounded-2xl p-6 shadow-sm border border-sage/60 hover:shadow-md transition-all flex gap-4 items-start">
+                <div class="w-12 h-12 rounded-2xl bg-sage/40 flex items-center justify-center text-2xl shrink-0">
+                    ☕
+                </div>
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-taupe">Momen Favorit #2</span>
+                    <h3 class="font-serif text-xl font-bold text-espresso mt-1 mb-2">Ngopi & Deep Talk Ngalor-Ngidul</h3>
+                    <p class="text-sm text-espresso/80 leading-relaxed">
+                        Dari bahas rencana masa depan yang serius banget, tiba-tiba belok jadi gosipin hal nggak penting. Tempat paling aman untuk jadi diri sendiri ya cuma di depan kamu.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Highlight 3 -->
+            <div class="reveal bg-ivory rounded-2xl p-6 shadow-sm border border-champagne-soft/60 hover:shadow-md transition-all flex gap-4 items-start">
+                <div class="w-12 h-12 rounded-2xl bg-champagne-soft/40 flex items-center justify-center text-2xl shrink-0">
+                    🤣
+                </div>
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-taupe">Momen Favorit #3</span>
+                    <h3 class="font-serif text-xl font-bold text-espresso mt-1 mb-2">Gudang Candaan Receh</h3>
+                    <p class="text-sm text-espresso/80 leading-relaxed">
+                        Terima kasih sudah selalu ketawa (walau kadang terpaksa dikit) dengerin jokes bapak-bapak dariku. Ketawamu itu beneran obat capek paling ampuh sedunia.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Highlight 4 -->
+            <div class="reveal bg-ivory rounded-2xl p-6 shadow-sm border border-blush/60 hover:shadow-md transition-all flex gap-4 items-start">
+                <div class="w-12 h-12 rounded-2xl bg-blush/30 flex items-center justify-center text-2xl shrink-0">
+                    🤍
+                </div>
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-taupe">Momen Favorit #4</span>
+                    <h3 class="font-serif text-xl font-bold text-espresso mt-1 mb-2">Selalu Ada di Hari Baik & Buruk</h3>
+                    <p class="text-sm text-espresso/80 leading-relaxed">
+                        Di tahun 2026 banyak hari yang melelahkan, tapi punya kamu sebagai tempat pulang bikin semuanya terasa jauh lebih ringan. Terima kasih sudah bertahan sama aku ya.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. GALERI FOTO ESTETIK & LUCU (POLAROID)
+    =========================================== -->
+    <section id="galeri" class="relative py-20 px-6 max-w-6xl mx-auto z-10">
+        <div class="text-center mb-14 reveal">
+            <span class="font-hand text-2xl text-blush font-semibold">Bab 02</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso mt-1 mb-3">
+                Galeri Foto Estetik & Lucu
+            </h2>
+            <p class="text-sm sm:text-base text-taupe max-w-lg mx-auto">
+                Klik salah satu foto polaroid di bawah ini untuk melihat versi lebih besar dan catatan kecil di baliknya! 📸
+            </p>
+        </div>
+
+        <!-- Grid Polaroid Scrapbook -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12 pt-4">
+            
+            <!-- Foto 1 -->
+            <div class="reveal polaroid relative -rotate-2 rounded-sm" onclick="openLightbox(0)">
+                <div class="washi-tape"></div>
+                <div class="overflow-hidden bg-cream aspect-[4/5] rounded-sm">
+                    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80" 
+                         alt="Momen Paling Favorit" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src='https://placehold.co/600x750/F8D7DA/4A3F35?text=Momen+Favorit'">
+                </div>
+                <p class="font-hand text-2xl text-center text-espresso mt-4">Momen paling favorit! ❤️</p>
+            </div>
+
+            <!-- Foto 2 -->
+            <div class="reveal polaroid relative rotate-2 rounded-sm" onclick="openLightbox(1)">
+                <div class="washi-tape sage"></div>
+                <div class="overflow-hidden bg-cream aspect-[4/5] rounded-sm">
+                    <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80" 
+                         alt="Ketawa Bareng" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src='https://placehold.co/600x750/C8D5B9/4A3F35?text=Ketawa+Bareng'">
+                </div>
+                <p class="font-hand text-2xl text-center text-espresso mt-4">Di sini kita kelaparan tapi tetep estetik</p>
+            </div>
+
+            <!-- Foto 3 -->
+            <div class="reveal polaroid relative -rotate-1 rounded-sm" onclick="openLightbox(2)">
+                <div class="washi-tape gold"></div>
+                <div class="overflow-hidden bg-cream aspect-[4/5] rounded-sm">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" 
+                         alt="Ngopi Sore" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src='https://placehold.co/600x750/E6D29E/4A3F35?text=Ngopi+Sore'">
+                </div>
+                <p class="font-hand text-2xl text-center text-espresso mt-4">Partner ngopi & ghibah terbaik ☕</p>
+            </div>
+
+            <!-- Foto 4 -->
+            <div class="reveal polaroid relative rotate-1 rounded-sm" onclick="openLightbox(3)">
+                <div class="washi-tape gold"></div>
+                <div class="overflow-hidden bg-cream aspect-[4/5] rounded-sm">
+                    <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=80" 
+                         alt="Jalan Sore" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src='https://placehold.co/600x750/E8B4B8/4A3F35?text=Jalan+Sore'">
+                </div>
+                <p class="font-hand text-2xl text-center text-espresso mt-4">Terima kasih selalu nemenin ✨</p>
+            </div>
+
+            <!-- Foto 5 -->
+            <div class="reveal polaroid relative -rotate-2 rounded-sm" onclick="openLightbox(4)">
+                <div class="washi-tape"></div>
+                <div class="overflow-hidden bg-cream aspect-[4/5] rounded-sm">
+                    <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80" 
+                         alt="Sunset Hangat" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src='https://placehold.co/600x750/F8D7DA/4A3F35?text=Sunset+Hangat'">
+                </div>
+                <p class="font-hand text-2xl text-center text-espresso mt-4">Sunset kalah cantik sama senyummu 🌅</p>
+            </div>
+
+            <!-- Foto 6 -->
+            <div class="reveal polaroid relative rotate-2 rounded-sm" onclick="openLightbox(5)">
+                <div class="washi-tape sage"></div>
+                <div class="overflow-hidden bg-cream aspect-[4/5] rounded-sm">
+                    <img src="https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&w=800&q=80" 
+                         alt="Pegangan Tangan" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src='https://placehold.co/600x750/C8D5B9/4A3F35?text=Selalu+Bareng'">
+                </div>
+                <p class="font-hand text-2xl text-center text-espresso mt-4">Jangan dilepas ya di 2027! 🤝</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         4. CATATAN LUCU TENTANG KAMU (FLIP CARDS)
+    =========================================== -->
+    <section id="catatan-lucu" class="relative py-20 px-6 max-w-5xl mx-auto z-10">
+        <div class="text-center mb-14 reveal">
+            <span class="font-hand text-2xl text-champagne font-semibold">Bab 03</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso mt-1 mb-3">
+                Hal-Hal yang Bikin Aku Jatuh Cinta
+            </h2>
+            <p class="text-sm sm:text-base text-taupe">
+                Coba sentuh atau klik kartu-kartu ini buat baca rahasianya! 👇
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Kartu 1 -->
+            <div class="flip-card reveal cursor-pointer" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front bg-peach/60 border-2 border-dashed border-blush shadow-sm">
+                        <span class="text-4xl mb-3">😆</span>
+                        <h3 class="font-serif text-xl font-bold text-espresso">Ketawa Kamu</h3>
+                        <p class="text-xs text-taupe mt-2">Klik untuk buka</p>
+                    </div>
+                    <div class="flip-card-back bg-ivory border-2 border-blush shadow-md">
+                        <p class="font-hand text-2xl text-espresso leading-snug">
+                            "Ketawa kamu tuh nular banget! Bahkan pas aku lagi bad mood parah, denger kamu ketawa langsung bikin hatiku adem lagi."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu 2 -->
+            <div class="flip-card reveal cursor-pointer" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front bg-sage/50 border-2 border-dashed border-sage-dark shadow-sm">
+                        <span class="text-4xl mb-3">🍕</span>
+                        <h3 class="font-serif text-xl font-bold text-espresso">Selera Makan Kita</h3>
+                        <p class="text-xs text-taupe mt-2">Klik untuk buka</p>
+                    </div>
+                    <div class="flip-card-back bg-ivory border-2 border-sage-dark shadow-md">
+                        <p class="font-hand text-2xl text-espresso leading-snug">
+                            "Jarang-jarang punya pasangan yang sama-sama doyan jajan pinggir jalan sampai kafe lucu. Dietnya selalu 'besok aja' bareng kamu!"
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu 3 -->
+            <div class="flip-card reveal cursor-pointer" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front bg-champagne-soft/50 border-2 border-dashed border-champagne shadow-sm">
+                        <span class="text-4xl mb-3">🌈</span>
+                        <h3 class="font-serif text-xl font-bold text-espresso">Penyelamat Hari Buruk</h3>
+                        <p class="text-xs text-taupe mt-2">Klik untuk buka</p>
+                    </div>
+                    <div class="flip-card-back bg-ivory border-2 border-champagne shadow-md">
+                        <p class="font-hand text-2xl text-espresso leading-snug">
+                            "Kamu punya bakat ajaib mengubah hari yang tadinya nyebelin banget jadi lucu dan penuh cerita hanya dalam 5 menit ngobrol."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu 4 -->
+            <div class="flip-card reveal cursor-pointer" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front bg-ivory border-2 border-dashed border-blush shadow-sm">
+                        <span class="text-4xl mb-3">🥺</span>
+                        <h3 class="font-serif text-xl font-bold text-espresso">Mode Ngambek Lucu</h3>
+                        <p class="text-xs text-taupe mt-2">Klik untuk buka</p>
+                    </div>
+                    <div class="flip-card-back bg-peach/40 border-2 border-blush shadow-md">
+                        <p class="font-hand text-2xl text-espresso leading-snug">
+                            "Walaupun kadang pura-pura marah, sebenernya kamu nggak bisa tahan lama-lama. Kasih es krim atau peluk dikit langsung luluh!"
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu 5 -->
+            <div class="flip-card reveal cursor-pointer" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front bg-peach/40 border-2 border-dashed border-champagne shadow-sm">
+                        <span class="text-4xl mb-3">🎧</span>
+                        <h3 class="font-serif text-xl font-bold text-espresso">Pendengar Terbaik</h3>
+                        <p class="text-xs text-taupe mt-2">Klik untuk buka</p>
+                    </div>
+                    <div class="flip-card-back bg-ivory border-2 border-champagne shadow-md">
+                        <p class="font-hand text-2xl text-espresso leading-snug">
+                            "Terima kasih selalu sabar dengerin semua keluh kesah dan cerita panjangku yang kadang nggak ada ujungnya itu."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu 6 -->
+            <div class="flip-card reveal cursor-pointer" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front bg-sage/40 border-2 border-dashed border-sage-dark shadow-sm">
+                        <span class="text-4xl mb-3">✨</span>
+                        <h3 class="font-serif text-xl font-bold text-espresso">Versi Terbaikmu</h3>
+                        <p class="text-xs text-taupe mt-2">Klik untuk buka</p>
+                    </div>
+                    <div class="flip-card-back bg-ivory border-2 border-sage-dark shadow-md">
+                        <p class="font-hand text-2xl text-espresso leading-snug">
+                            "Aku suka banget lihat kamu pas lagi semangat cerita soal hal yang kamu suka. Mata kamu berbinar banget! Tetap jadi kamu ya."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         5. HARAPAN & RESOLUSI 2027 (INTERAKTIF)
+    =========================================== -->
+    <section id="harapan" class="relative py-20 px-6 max-w-4xl mx-auto z-10">
+        <div class="text-center mb-12 reveal">
+            <span class="font-hand text-2xl text-sage-dark font-semibold">Bab 04</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso mt-1 mb-3">
+                Harapan & Resolusi Kita di 2027
+            </h2>
+            <p class="text-sm sm:text-base text-taupe">
+                Daftar impian sederhana yang pengen aku wujudkan bareng kamu tahun depan!
+            </p>
+        </div>
+
+        <!-- Checklist Harapan -->
+        <div class="bg-ivory rounded-3xl p-8 shadow-md border border-sage/50 mb-10 reveal">
+            <ul class="space-y-4">
+                <li class="flex items-start gap-3">
+                    <input type="checkbox" checked class="mt-1.5 w-5 h-5 accent-sage-dark rounded cursor-pointer">
+                    <span class="text-espresso text-base sm:text-lg">Lebih banyak jalan-jalan bareng dan bikin foto-foto lucu baru untuk scrapbook kita.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <input type="checkbox" checked class="mt-1.5 w-5 h-5 accent-sage-dark rounded cursor-pointer">
+                    <span class="text-espresso text-base sm:text-lg">Mencoba minimal 10 tempat makan atau kafe baru yang belum pernah kita kunjungi sebelumnya.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <input type="checkbox" class="mt-1.5 w-5 h-5 accent-sage-dark rounded cursor-pointer">
+                    <span class="text-espresso text-base sm:text-lg">Selalu sehat, bahagia, banyak rezeki, dan kurang-kurangin begadang yang nggak perlu!</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <input type="checkbox" class="mt-1.5 w-5 h-5 accent-sage-dark rounded cursor-pointer">
+                    <span class="text-espresso text-base sm:text-lg">Tetap jadi tim paling solid: saling support, saling jujur, dan nggak gengsi buat bilang kangen atau maaf.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <input type="checkbox" class="mt-1.5 w-5 h-5 accent-sage-dark rounded cursor-pointer">
+                    <span class="text-espresso text-base sm:text-lg">Nggak pernah bosen dengerin jokes receh dan pelukan hangat di setiap akhir minggu.</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Fitur Tambah Harapan (Sticky Notes) -->
+        <div class="bg-peach/30 rounded-3xl p-6 sm:p-8 border border-blush/50 reveal">
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-espresso mb-2 text-center">
+                Punya Harapan Tambahan buat Kita di 2027? ✍️
+            </h3>
+            <p class="text-sm text-taupe text-center mb-5">
+                Tulis di bawah ini, nanti langsung nempel jadi catatan lucu!
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
+                <input type="text" id="wishInput" placeholder="Contoh: Liburan ke Jogja / Makan ramen bareng..." 
+                       class="flex-1 px-5 py-3 rounded-full bg-ivory border border-blush focus:outline-none focus:ring-2 focus:ring-blush text-espresso text-sm">
+                <button onclick="addWish()" class="px-6 py-3 rounded-full bg-espresso text-ivory font-medium hover:bg-taupe transition-all cursor-pointer shrink-0">
+                    + Tambah Harapan
+                </button>
+            </div>
+
+            <!-- Wadah Sticky Notes -->
+            <div id="stickyNotesContainer" class="flex flex-wrap justify-center gap-4 mt-8">
+                <div class="bg-[#FFF4D2] p-4 rounded-xl shadow-sm -rotate-2 max-w-[200px] font-hand text-xl text-espresso border border-champagne-soft/60">
+                    "Semoga makin sabar sama aku ya! 🤍"
+                </div>
+                <div class="bg-[#E5F0DC] p-4 rounded-xl shadow-sm rotate-2 max-w-[200px] font-hand text-xl text-espresso border border-sage">
+                    "Banyakin quality time tanpa main HP!"
+                </div>
+            </div>
+        </div>
+
+        <!-- Tombol Kirim Peluk Virtual -->
+        <div class="text-center mt-12 reveal">
+            <button onclick="sendVirtualHug(event)" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-blush text-espresso font-semibold shadow-md hover:bg-peach hover:scale-105 transition-all duration-300 cursor-pointer">
+                <span class="text-xl">🫂</span>
+                <span>Kirim Peluk Virtual untukku!</span>
+            </button>
+            <p id="hugCounterText" class="text-xs text-taupe mt-3 hidden">
+                Kamu sudah mengirim <span id="hugCount" class="font-bold text-espresso">0</span> peluk virtual hangat! ❤️
+            </p>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         6. PENUTUP: SURAT MINI TAHUN BARU
+    =========================================== -->
+    <section id="surat" class="relative py-20 px-6 max-w-3xl mx-auto z-10">
+        <div class="reveal relative bg-ivory rounded-3xl p-8 sm:p-12 shadow-xl border border-champagne-soft/60 lined-paper">
+            <div class="washi-tape gold"></div>
+            
+            <div class="flex justify-between items-center mb-6">
+                <span class="font-hand text-2xl text-taupe">Untuk: Kamu yang paling spesial 💌</span>
+                <span class="text-xs text-taupe/70 uppercase tracking-widest">31 Des 2026</span>
+            </div>
+
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso mb-6">
+                Sayangku,
+            </h2>
+
+            <div class="space-y-4 text-espresso/90 text-base sm:text-lg leading-relaxed">
+                <p>
+                    Selamat memasuki tahun 2027! Rasanya baru kemarin kita kenalan dan canggung, eh sekarang kita sudah melewati satu tahun penuh dengan segala drama kecil, tawa besar, dan segudang cerita manis.
+                </p>
+                <p>
+                    Aku cuma mau bilang terima kasih yang sebesar-besarnya karena kamu sudah memilih untuk tetap berjalan di sampingku. Maaf kalau selama 2026 aku masih sering bikin kamu kesel, telat peka, atau terlalu receh di saat yang nggak tepat. Aku janji akan terus belajar jadi pasangan yang lebih baik lagi buat kamu di tahun depan.
+                </p>
+                <p>
+                    Apa pun yang menanti kita di tahun 2027 nanti—entah itu hari-hari super bahagia atau tantangan yang bikin pusing—aku cuma berharap satu hal: <strong>semoga kita tetap melewatinya bareng-bareng.</strong> Tetap pegang tanganku erat-erat ya!
+                </p>
+            </div>
+
+            <div class="mt-8 text-right">
+                <p class="font-hand text-3xl text-espresso">Selalu sayang kamu,</p>
+                <p class="font-serif italic text-xl text-champagne mt-1">Pasanganmu yang paling receh ✨</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Sederhana -->
+    <footer class="py-10 px-6 text-center text-taupe text-sm relative z-10 border-t border-champagne-soft/30 bg-ivory/50">
+        <p class="font-medium">
+            Dibuat dengan penuh cinta & sedikit kerecehan untuk menyambut 2027 ✨
+        </p>
+        <p class="text-xs mt-2 opacity-75">
+            2026 &rarr; 2027 &bull; Dreamy & Cozy Scrapbook
+        </p>
+    </footer>
+
+    <!-- ==========================================
+         LIGHTBOX MODAL UNTUK GALERI FOTO
+    =========================================== -->
+    <div id="lightboxModal" class="fixed inset-0 bg-espresso/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4" onclick="closeLightbox(event)">
+        <div class="bg-ivory max-w-md w-full rounded-2xl p-4 sm:p-5 shadow-2xl relative transform transition-all" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-espresso text-ivory flex items-center justify-center shadow-lg hover:bg-taupe cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="rounded-xl overflow-hidden bg-cream aspect-[4/5] mb-4">
+                <img id="lightboxImg" src="" alt="Foto Kenangan" class="w-full h-full object-cover">
+            </div>
+            <h3 id="lightboxTitle" class="font-hand text-3xl text-center text-espresso font-bold"></h3>
+            <p id="lightboxNote" class="text-sm text-center text-taupe mt-2 leading-relaxed px-2"></p>
+        </div>
+    </div>
+
+    <!-- JavaScript Interaktif -->
+    <script>
+        // Data untuk Lightbox Galeri
+        const galleryData = [
+            {
+                src: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80",
+                title: "Momen paling favorit! ❤️",
+                note: "Setiap kali lihat foto ini, rasanya masih inget banget betapa tenangnya hari itu. Semoga banyak momen hangat kayak gini lagi di 2027!"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80",
+                title: "Di sini kita kelaparan tapi tetep estetik",
+                note: "Classic kita banget: perut udah bunyi, tapi tetep maksa foto dulu buat kenang-kenangan. Untung hasilnya gemes!"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
+                title: "Partner ngopi & ghibah terbaik ☕",
+                note: "Nggak ada kafe yang lebih enak daripada kafe yang ada kamu di depan mejaku. Tahun 2027 kita jelajah coffee shop lagi ya!"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=80",
+                title: "Terima kasih selalu nemenin ✨",
+                note: "Dari jalan kaki tanpa tujuan sampai nyari jajanan sore, semuanya jadi kerasa seru karena bareng kamu."
+            },
+            {
+                src: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80",
+                title: "Sunset kalah cantik sama senyummu 🌅",
+                note: "Langit sore memang estetik, tapi tetep aja fokusku selalu balik ke kamu yang lagi senyum di sampingku."
+            },
+            {
+                src: "https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&w=800&q=80",
+                title: "Jangan dilepas ya di 2027! 🤝",
+                note: "Apa pun yang terjadi di tahun baru nanti, kita hadapi pelan-pelan bareng-bareng. Selamat Tahun Baru, Sayang!"
+            }
+        ];
+
+        // Fungsi Confetti Lembut
+        function launchConfetti() {
+            const colors = ['#E8B4B8', '#C8D5B9', '#D4AF37', '#F8D7DA', '#FFFDF9'];
+            confetti({
+                particleCount: 80,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: colors,
+                disableForReducedMotion: true
+            });
+            setTimeout(() => {
+                confetti({
+                    particleCount: 45,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 45,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: colors
+                });
+            }, 250);
+        }
+
+        // Tombol Rayakan Sekarang: Confetti + Smooth Scroll
+        function celebrateAndScroll() {
+            launchConfetti();
+            const target = document.getElementById('kilas-balik');
+            if (target) {
+                setTimeout(() => {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }, 400);
+            }
+        }
+
+        // Lightbox Controls
+        function openLightbox(index) {
+            const item = galleryData[index];
+            document.getElementById('lightboxImg').src = item.src;
+            document.getElementById('lightboxTitle').textContent = item.title;
+            document.getElementById('lightboxNote').textContent = item.note;
+            
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Tambah Harapan (Sticky Notes)
+        const noteColors = ['bg-[#FFF4D2]', 'bg-[#E5F0DC]', 'bg-[#FCE4EC]', 'bg-[#FFFDF9]'];
+        const rotations = ['-rotate-2', 'rotate-2', '-rotate-1', 'rotate-1', 'rotate-3', '-rotate-3'];
+
+        function addWish() {
+            const input = document.getElementById('wishInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const container = document.getElementById('stickyNotesContainer');
+            const note = document.createElement('div');
+            const color = noteColors[Math.floor(Math.random() * noteColors.length)];
+            const rot = rotations[Math.floor(Math.random() * rotations.length)];
+
+            note.className = `${color} p-4 rounded-xl shadow-sm ${rot} max-w-[220px] font-hand text-xl text-espresso border border-champagne-soft/60 transform transition-all duration-500 scale-90 opacity-0`;
+            note.textContent = `"${text}"`;
+
+            container.appendChild(note);
+            input.value = '';
+
+            // Animasi muncul
+            setTimeout(() => {
+                note.classList.remove('scale-90', 'opacity-0');
+                note.classList.add('scale-100', 'opacity-100');
+            }, 20);
+
+            confetti({
+                particleCount: 25,
+                spread: 45,
+                origin: { y: 0.7 },
+                colors: ['#E8B4B8', '#D4AF37', '#C8D5B9']
+            });
+        }
+
+        // Enter key pada input harapan
+        document.getElementById('wishInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') addWish();
+        });
+
+        // Fitur Kirim Peluk Virtual
+        let hugCount = 0;
+        function sendVirtualHug(e) {
+            hugCount++;
+            document.getElementById('hugCounterText').classList.remove('hidden');
+            document.getElementById('hugCount').textContent = hugCount;
+
+            const emojis = ['🫂', '🤍', '💕', '✨', '🥰'];
+            for (let i = 0; i < 6; i++) {
+                const heart = document.createElement('span');
+                heart.className = 'floating-heart text-2xl';
+                heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                const xOffset = (Math.random() - 0.5) * 140;
+                heart.style.left = `${e.clientX + xOffset}px`;
+                heart.style.top = `${e.clientY - 10}px`;
+                document.body.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 1400);
+            }
+        }
+
+        // Scroll Reveal Observer
+        const observerOptions = {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Confetti sambutan tipis saat halaman selesai dimuat
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                confetti({
+                    particleCount: 40,
+                    spread: 60,
+                    origin: { y: 0.4 },
+                    colors: ['#E8B4B8', '#C8D5B9', '#E6D29E']
+                });
+            }, 600);
+        });
+    </script>
+</body>
+</html>
